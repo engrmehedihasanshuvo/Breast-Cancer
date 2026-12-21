@@ -7,6 +7,8 @@ The project includes:
 - a reproducible Python script for model training, evaluation, and explainability exports
 - paper-ready result files (tables and figures) generated in the `results/` folder
 
+> **Which files match the paper?** The numbers, tables and figures of the revised paper, *Explainable Artificial Intelligence-Based Feature Attribution Framework for Breast Cancer Classification*, come from [`revision_pipeline/`](revision_pipeline/), not from `Breast_Cancer_Final.py` or `results/`. The script and `results/` are the earlier exploratory version: the scaler was fitted on the full data before cross-validation, so its cross-validation numbers differ slightly from the corrected ones (Logistic Regression 0.9772 here, 0.9754 in the paper), and the LIME top-10 ablation result changes once the selection is done inside each fold.
+
 ## Dataset
 
 - Name: Breast Cancer Wisconsin (Diagnostic)
@@ -107,6 +109,7 @@ Per-sample explainability figures:
 - `Breast_Cancer_Final.py` - reproducible training/evaluation/explainability pipeline
 - `Wisconsin (Diagnostic) Data.csv` - dataset used by the project
 - `results/` - generated tables and figures
+- `revision_pipeline/` - corrected pipeline behind the paper's tables and figures
 - `requirements.txt` - Python dependencies
 - `README.md` - project documentation
 
@@ -123,4 +126,30 @@ pip install -r requirements.txt
 ## Notes
 
 - Some legacy result files may coexist with newer files from iterative experiments.
-- For paper submission, use the latest standardized files listed under "Key Output Files".
+- For the paper, use `revision_pipeline/` (see below). The files in `results/` are kept for reference only.
+
+## Revision pipeline (code behind the paper's tables and figures)
+
+The notebook `Breast_Cancer_Final.ipynb` is the original exploratory work. All numbers, tables and figures in the revised
+paper come from the scripts in `revision_pipeline/`. Every step that learns from data (imputation, scaling, grid search,
+LIME feature selection) is fitted on training data only, inside each fold. The random seed is 42 everywhere.
+
+**Data**
+- WDBC (569 samples, 30 features): loaded with `sklearn.datasets.load_breast_cancer`, no file needed.
+- Wisconsin Original (699 samples): `revision_pipeline/data/breast-cancer-wisconsin.data` (UCI Machine Learning Repository).
+- Breast Cancer Coimbra (116 samples): `revision_pipeline/data/dataR2.csv` (UCI Machine Learning Repository).
+
+**Run** (from inside `revision_pipeline/`, Python 3.9+, `pip install -r requirements.txt`)
+
+```
+python run_all.py          # hold-out, 10-fold CV, tests, tuning, calibration, extra datasets -> out/results.json
+python lime_ablation.py    # LIME top-10 selected inside each fold, ablation               -> out/lime.json
+python make_figs.py        # reliability curve, global LIME importance                      -> out/*.png
+python make_method_fig.py  # protocol diagram (Figure 1)                                    -> out/methodology.png
+python build_tables.py     # LaTeX table bodies, no hand-typed numbers                      -> out/tables.json
+```
+
+`out/` already contains the `results.json`, `lime.json` and `tables.json` used for the paper, so the reported numbers can be
+checked without re-running anything. LIME sampling can differ slightly between library versions.
+
+**Licence:** MIT (see `LICENSE`). **Cite:** see `CITATION.cff` and the Zenodo DOI of the release.

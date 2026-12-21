@@ -1,0 +1,258 @@
+{
+ "ablation_adaboost": {
+  "all30": {
+   "acc": [
+    0.96312656641604,
+    0.024012952966635307
+   ],
+   "f1": [
+    0.9479556459902462,
+    0.03682267377365066
+   ]
+  },
+  "lime10": {
+   "acc": [
+    0.963095238095238,
+    0.017440244804690565
+   ],
+   "f1": [
+    0.9488219379937846,
+    0.026693110421627298
+   ]
+  },
+  "random10": {
+   "acc": [
+    0.9466259398496242,
+    0.028145427455290098
+   ],
+   "f1": [
+    0.9256982534001938,
+    0.04447845151888755
+   ]
+  },
+  "mean10": {
+   "acc": [
+    0.9349624060150378,
+    0.031025830098355394
+   ],
+   "f1": [
+    0.9118642144628133,
+    0.04409537505970367
+   ]
+  },
+  "error10": {
+   "acc": [
+    0.8734335839598998,
+    0.052255622402660004
+   ],
+   "f1": [
+    0.8236783856466217,
+    0.07685008212938389
+   ]
+  },
+  "worst10": {
+   "acc": [
+    0.9473684210526315,
+    0.03966274843932908
+   ],
+   "f1": [
+    0.927606132257295,
+    0.05801918940806621
+   ]
+  }
+ },
+ "lime10_vs_all30": {
+  "mean_diff": -3.1328320801982115e-05,
+  "wilcoxon_p": 0.9153452831107657,
+  "folds_better": 3,
+  "folds_equal": 4,
+  "folds_worse": 3
+ },
+ "selection_frequency": {
+  "worst texture": 10,
+  "worst concavity": 10,
+  "worst concave points": 10,
+  "mean compactness": 9,
+  "mean concave points": 9,
+  "area error": 9,
+  "mean texture": 8,
+  "worst perimeter": 7,
+  "compactness error": 6,
+  "worst area": 6,
+  "worst smoothness": 5,
+  "mean smoothness": 3,
+  "worst radius": 3,
+  "radius error": 2,
+  "fractal dimension error": 2,
+  "perimeter error": 1,
+  "mean radius": 0,
+  "mean perimeter": 0,
+  "mean area": 0,
+  "mean concavity": 0,
+  "mean symmetry": 0,
+  "mean fractal dimension": 0,
+  "texture error": 0,
+  "smoothness error": 0,
+  "concavity error": 0,
+  "concave points error": 0,
+  "symmetry error": 0,
+  "worst compactness": 0,
+  "worst symmetry": 0,
+  "worst fractal dimension": 0
+ },
+ "top10_adaboost": [
+  [
+   "worst concave points",
+   0.04970462016939451
+  ],
+  [
+   "worst perimeter",
+   0.04619670886333606
+  ],
+  [
+   "area error",
+   0.032915968741671776
+  ],
+  [
+   "mean texture",
+   0.032560998695966244
+  ],
+  [
+   "mean concave points",
+   0.029818568417544062
+  ],
+  [
+   "worst concavity",
+   0.02913081713269415
+  ],
+  [
+   "worst texture",
+   0.02891254191417682
+  ],
+  [
+   "mean compactness",
+   0.02340446434297684
+  ],
+  [
+   "compactness error",
+   0.02316543867487399
+  ],
+  [
+   "mean smoothness",
+   0.021991508351553512
+  ]
+ ],
+ "top10_logreg": [
+  [
+   "worst texture",
+   0.13936313669098746
+  ],
+  [
+   "radius error",
+   0.12421852741236394
+  ],
+  [
+   "worst area",
+   0.09730437996203666
+  ],
+  [
+   "mean concave points",
+   0.09216624480064343
+  ],
+  [
+   "worst symmetry",
+   0.09148896363324269
+  ],
+  [
+   "worst concavity",
+   0.08995086740066133
+  ],
+  [
+   "worst radius",
+   0.08918980635260663
+  ],
+  [
+   "compactness error",
+   0.08644421067062487
+  ],
+  [
+   "area error",
+   0.08621163922695263
+  ],
+  [
+   "mean concavity",
+   0.08112693308950578
+  ]
+ ],
+ "top10_overlap": 5,
+ "holdout_top10_vs_all": {
+  "all30": 0.9824561403508771,
+  "lime10": 0.9736842105263158
+ },
+ "lime_samples": [
+  {
+   "row": 0,
+   "true": 0,
+   "p_malignant": 0.2931461234615663
+  },
+  {
+   "row": 2,
+   "true": 0,
+   "p_malignant": 0.4371713063994194
+  },
+  {
+   "row": 1,
+   "true": 1,
+   "p_malignant": 0.7555745180190901
+  },
+  {
+   "row": 3,
+   "true": 1,
+   "p_malignant": 0.520529342752005
+  }
+ ],
+ "top_features_WBCO": [
+  [
+   "Mitoses",
+   0.034744141814782845
+  ],
+  [
+   "Clump Thickness",
+   0.03043064129348487
+  ],
+  [
+   "Bland Chromatin",
+   0.023806903189690826
+  ],
+  [
+   "Bare Nuclei",
+   0.015350157504411086
+  ],
+  [
+   "Cell Shape Uniformity",
+   0.01055620538793869
+  ]
+ ],
+ "top_features_BCC": [
+  [
+   "Glucose",
+   0.09665997038809372
+  ],
+  [
+   "Resistin",
+   0.05616074327463247
+  ],
+  [
+   "BMI",
+   0.0361357274534245
+  ],
+  [
+   "Age",
+   0.02873399489015835
+  ],
+  [
+   "Leptin",
+   0.013920429738057882
+  ]
+ ]
+}
