@@ -18,3 +18,11 @@ t=L["top10_adaboost"][::-1]; f=L["selection_frequency"]
 fig,ax=plt.subplots(figsize=(9,6)); ax.barh([a for a,_ in t],[b for _,b in t],color="#2e6da4")
 for i,(a,b) in enumerate(t): ax.text(b+.001,i,f"selected in {f[a]}/10 folds",va="center",fontsize=11)
 ax.set_xlabel("Mean |LIME weight| over 50 training rows (AdaBoost)"); ax.set_xlim(0,.075); plt.tight_layout(); plt.savefig("out/lime_global.png",dpi=300); plt.close()
+# confusion matrix of AdaBoost on the 114 hold-out samples (Figure 2)
+h=R["holdout"]["AdaBoost"]; cm=np.array([[h["tn"],h["fp"]],[h["fn"],h["tp"]]])
+fig,ax=plt.subplots(figsize=(7,5)); im=ax.imshow(cm,cmap="Blues",vmin=0)
+ax.set_xticks([0,1],["Benign","Malignant"]); ax.set_yticks([0,1],["Benign","Malignant"],rotation=90,va="center")
+ax.set_xlabel("Predicted label"); ax.set_ylabel("True label"); ax.set_title("Confusion matrix - AdaBoost classifier")
+for i in range(2):
+    for j in range(2): ax.text(j,i,int(cm[i,j]),ha="center",va="center",fontsize=22,color="white" if cm[i,j]>cm.max()/2 else "black")
+fig.colorbar(im,ax=ax); plt.tight_layout(); plt.savefig("out/confusion_matrix_adaboost.png",dpi=300); plt.close()

@@ -144,7 +144,7 @@ LIME feature selection) is fitted on training data only, inside each fold. The r
 ```
 python run_all.py          # hold-out, 10-fold CV, tests, tuning, calibration, extra datasets -> out/results.json
 python lime_ablation.py    # LIME top-10 selected inside each fold, ablation               -> out/lime.json
-python make_figs.py        # reliability curve, global LIME importance                      -> out/*.png
+python make_figs.py        # reliability curve, global LIME importance, Figure 2 confusion matrix -> out/*.png
 python make_method_fig.py  # protocol diagram (Figure 1)                                    -> out/methodology.png
 python build_tables.py     # LaTeX table bodies, no hand-typed numbers                      -> out/tables.json
 ```
