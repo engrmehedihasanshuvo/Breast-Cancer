@@ -1,0 +1,8 @@
+# Pinned to the versions stated in the paper (Section 3, Computing Infrastructure); Python 3.9.
+scikit-learn==1.6.1
+scipy==1.13.1
+lime==0.2.0.1
+# Not stated in the paper; add exact versions from your own `pip freeze` before archiving.
+numpy
+pandas
+matplotlib
